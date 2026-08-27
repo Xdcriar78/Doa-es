@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoes Of The Triassic - Apoie o Projeto</title>
+    <style>
+        :root {
+            --primary-color: #2b4c2d;
+            --accent-color: #d4a359;
+            --card-bg: rgba(20, 26, 22, 0.88);
+            --text-color: #e0e6e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: #0f1210;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Vídeo do Streamable ao fundo */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .video-background iframe {
+            width: 100vw;
+            height: 56.25vw;
+            min-height: 100vh;
+            min-width: 177.77vh;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 90%;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(58, 74, 62, 0.6);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+            padding: 35px;
+            backdrop-filter: blur(8px);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            text-align: center;
+            font-size: 2.2em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+        }
+
+        .game-subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #a0b0a3;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 1.05em;
+        }
+
+        .donation-box {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #4a5d4e;
+            background-color: rgba(13, 16, 14, 0.8);
+            color: #ffffff;
+            font-size: 1.2em;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .pix-section {
+            background-color: rgba(23, 33, 25, 0.8);
+            border: 2px dashed var(--accent-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .btn-copy, .btn-audio {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-audio {
+            background-color: #4a5d4e;
+            margin-top: 20px;
+        }
+
+        .btn-copy:hover, .btn-audio:hover {
+            background-color: #3b663e;
+            transform: translateY(-2px);
+        }
+
+        #qr-container {
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+    <!-- Gerador de QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- Vídeo do Streamable iniciando mudo (compatível com navegadores) -->
+    <div class="video-background">
+        <iframe 
+            id="streamable-video"
+            src="https://streamable.com/e/kh7mgd?autoplay=1&muted=1&nocontrols=1&loop=1" 
+            allow="autoplay; encrypted-media">
+        </iframe>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <div class="container">
+        <h1>Echoes Of The Triassic</h1>
+        <div class="game-subtitle">Apoie o desenvolvimento do jogo</div>
+        
+        <p class="description">
+            Bem-vindo à jornada de desenvolvimento de <strong>Echoes Of The Triassic</strong>! Estamos criando um ecossistema realista focado no período Triássico. 
+            Toda contribuição é inteiramente livre e ajuda a custear novos modelos 3D, animações, programação e servidores. 
+        </p>
+
+        <div class="donation-box">
+            <div class="input-group">
+                <label for="valor">Valor da contribuição voluntária (R$):</label>
+                <!-- Campo de valor sem padrão (limpo) -->
+                <input type="number" id="valor" placeholder="Digite o valor que desejar (Ex: 10,00)" min="1" step="any">
+            </div>
+            <p style="font-size: 0.9em; color: #a0b0a3; margin-top: 8px;">* Digite qualquer valor para a sua doação voluntária.</p>
+        </div>
+
+        <div class="pix-section">
+            <h3 style="color: var(--accent-color);">Contribua via PIX</h3>
+            <p style="margin-top: 5px; margin-bottom: 10px;">Clique no botão abaixo para copiar a chave Pix:</p>
+
+            <button class="btn-copy" onclick="copiarPix()">Copiar Chave Pix</button>
+
+            <!-- QR Code com a Chave Pix Simples -->
+            <div id="qr-container">
+                <p style="font-size: 0.85em; margin-top: 15px; margin-bottom: 8px; color: #a0b0a3;">Ou escaneie o QR Code no app do seu banco:</p>
+                <div id="qrcode" style="display: flex; justify-content: center;"></div>
+            </div>
+        </div>
+
+        <!-- Botão para ligar o som do vídeo -->
+        <button class="btn-audio" onclick="ativarSom()">🔊 Ativar Som do Vídeo</button>
+    </div>
+
+    <script>
+        const chavePixSimples = "54269804-8cfd-489e-bff9-f56a3f1f6229";
+
+        // Copia a Chave Pix direta
+        function copiarPix() {
+            navigator.clipboard.writeText(chavePixSimples).then(() => {
+                alert("Chave Pix copiada com sucesso! Abra o app do seu banco e selecione a opção Pix.");
+            }).catch(err => {
+                console.error('Erro ao copiar: ', err);
+            });
+        }
+
+        // Alterna o player para versão com som
+        function ativarSom() {
+            const iframe = document.getElementById("streamable-video");
+            iframe.src = "https://streamable.com/e/kh7mgd?autoplay=1&muted=0&nocontrols=1&loop=1";
+        }
+
+        // Renderiza o QR Code da chave Pix na inicialização
+        window.onload = function() {
+            const qrDiv = document.getElementById("qrcode");
+            new QRCode(qrDiv, {
+                text: chavePixSimples,
+                width: 160,
+                height: 160,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.M
+            });
+        };
+    </script>
+
+</body>
+</html>
